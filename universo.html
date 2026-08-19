@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Explorando el universo</title>
+
+    <link rel="stylesheet"
+          type="text/css"
+          href="css/style.css">
+
+</head>
+
+
+<body class="pagina-universo">
+
+    <main id="espacio">
+
+
+        <!-- =====================================
+             FONDO
+        ====================================== -->
+
+        <div id="estrellas-fondo"></div>
+
+        <div id="particulas"></div>
+
+
+        <!-- =====================================
+             LUNA
+        ====================================== -->
+
+        <div id="luna-universo"></div>
+
+
+        <!-- =====================================
+             MENSAJE INICIAL
+        ====================================== -->
+
+        <section id="mensaje-exploracion">
+
+            <h1>
+                Explora un Poco
+            </h1>
+
+            <p>
+                Hay cosas que solo aparecen
+                <br>
+                cuando prestas atención.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             ESTRELLAS FUGACES
+        ====================================== -->
+
+        <div id="zona-estrellas"></div>
+
+
+        <!-- =====================================
+             PLANETA 1
+        ====================================== -->
+
+        <div id="planeta1"
+             class="planeta oculto">
+
+            <div class="anillos"></div>
+
+        </div>
+
+
+        <!-- =====================================
+             PLANETA 2
+        ====================================== -->
+
+        <div id="planeta2"
+             class="planeta planeta2 oculto">
+
+            <div class="anillos"></div>
+
+        </div>
+
+
+        <!-- =====================================
+             🌷 FLOR DE LOS RECUERDOS
+        ====================================== -->
+
+        <div id="flor-recuerdos"
+             class="oculto">
+
+            <div class="flor-luz">
+
+                <div class="petalo petalo1"></div>
+                <div class="petalo petalo2"></div>
+                <div class="petalo petalo3"></div>
+                <div class="petalo petalo4"></div>
+                <div class="petalo petalo5"></div>
+
+                <div class="centro-flor"></div>
+
+            </div>
+
+            <div class="brillo-flor"></div>
+
+        </div>
+
+
+        <!-- =====================================
+             📖 LIBRO DE LOS RECUERDOS
+        ====================================== -->
+
+        <div id="libro-recuerdos"
+             class="libro-recuerdos oculto">
+
+
+            <!-- LIBRO CERRADO -->
+
+            <div id="libro-cerrado"
+                 class="libro-cerrado">
+
+                <div class="libro-lomo"></div>
+
+                <div class="libro-portada">
+
+                    <div class="decoracion-libro">
+                        ✦
+                    </div>
+
+                    <h2>
+                        Un rincón<br>
+                        de recuerdos
+                    </h2>
+
+                    <p>
+                        Para ti
+                    </p>
+
+                    <div class="decoracion-libro">
+                        ✦
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!--
+                IMPORTANTE:
+
+                El libro abierto NO se escribe aquí.
+
+                JavaScript creará las páginas
+                cuando hagamos clic en el libro.
+            -->
+
+        </div>
+
+        <div id="frase-cierre-libro">
+    <span class="frase-cierre-estrella">✦</span>
+
+    <p>
+        Hay palabras que no necesitan quedarse en un libro
+        para permanecer en el corazón.
+    </p>
+
+    <span class="frase-cierre-pequena">
+        Algunas personas simplemente dejan luz.
+    </span>
+</div>
+
+
+        <!-- =====================================
+             HUD
+        ====================================== -->
+
+        <header class="hud">
+
+            <div class="contador">
+
+                <span>
+                    ⭐
+                </span>
+
+                <span id="contador-estrellas">
+                    0 / 10
+                </span>
+
+            </div>
+
+
+            <div class="contador">
+
+                <span>
+                    🪐
+                </span>
+
+                <span id="contador-planetas">
+                    0 / 5
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             MENÚ
+        ====================================== -->
+
+        <nav class="menu-universo">
+
+            <button id="btnDiario">
+
+                📜
+
+                <span>
+                    Diario
+                </span>
+
+            </button>
+
+
+            <button id="btnPista">
+
+                ✨
+
+                <span>
+                    Pista
+                </span>
+
+            </button>
+
+        </nav>
+
+
+        <!-- =====================================
+             MODAL DE DESCUBRIMIENTO
+        ====================================== -->
+
+        <div id="modal-descubrimiento"
+             class="modal">
+
+            <div class="modal-contenido">
+
+                <div id="icono-descubrimiento">
+                    ⭐
+                </div>
+
+                <h2 id="titulo-descubrimiento">
+                    Has encontrado una estrella
+                </h2>
+
+                <p id="texto-descubrimiento">
+                    A veces las cosas más bonitas
+                    comienzan por una simple coincidencia.
+                </p>
+
+
+                <!-- OPCIONES DEL ACERTIJO -->
+
+                <div id="opciones-acertijo"
+                     class="oculto">
+
+                    <p>
+                        ¿Cuál crees que es?
+                    </p>
+
+
+                    <button class="opcion-acertijo"
+                            data-respuesta="sol">
+
+                        ☀️ El Sol
+
+                    </button>
+
+
+                    <button class="opcion-acertijo"
+                            data-respuesta="luna">
+
+                        🌙 La Luna
+
+                    </button>
+
+
+                    <button class="opcion-acertijo"
+                            data-respuesta="estrella">
+
+                        ⭐ Una estrella
+
+                    </button>
+
+                </div>
+
+
+                <button id="btnContinuar">
+                    Continuar ✨
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             📜 DIARIO
+        ====================================== -->
+
+        <div id="modal-diario"
+             class="modal">
+
+            <div class="modal-contenido diario">
+
+                <button class="cerrar"
+                        id="cerrarDiario">
+
+                    ×
+
+                </button>
+
+
+                <h2>
+                    📜 Diario de exploración
+                </h2>
+
+
+                <p class="diario-intro">
+                    Todavía hay muchas cosas
+                    por descubrir...
+                </p>
+
+
+                <div class="progreso">
+
+                    <div>
+
+                        ⭐ Estrellas
+
+                        <strong id="diario-estrellas">
+                            0 / 10
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        🪐 Planetas
+
+                        <strong id="diario-planetas">
+                            0 / 5
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        🧩 Acertijo
+
+                        <strong id="estado-acertijo">
+                            🔒
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        📖 Libro
+
+                        <strong id="estado-libro">
+                            🔒
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        🌷 Constelación
+
+                        <strong id="estado-constelacion">
+                            🔒
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        💌 Carta
+
+                        <strong id="estado-carta">
+                            🔒
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             ✨ PISTA
+        ====================================== -->
+
+        <div id="modal-pista"
+             class="modal">
+
+            <div class="modal-contenido">
+
+                <button class="cerrar"
+                        id="cerrarPista">
+
+                    ×
+
+                </button>
+
+
+                <div class="icono-pista">
+                    ✨
+                </div>
+
+
+                <h2>
+                    Una pequeña pista
+                </h2>
+
+
+                <p>
+                    Mira el cielo con atención.
+                    Algunas estrellas no se comportan
+                    como las demás.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             🪐 MENSAJE PLANETA
+        ====================================== -->
+
+        <div id="mensaje-planeta"
+             class="mensaje-planeta">
+
+            <h2>
+                🪐 Algo acaba de aparecer...
+            </h2>
+
+            <p>
+                Parece que tus descubrimientos
+                están cambiando este universo.
+            </p>
+
+        </div>
+
+                <!-- =====================================
+             🌷 CONSTELACIÓN DEL TULIPÁN
+        ====================================== -->
+
+        <div id="constelacion-tulipan" class="oculto">
+
+            <div class="estrellas-tulipan">
+
+                <span class="estrella-tulipan t1"></span>
+                <span class="estrella-tulipan t2"></span>
+                <span class="estrella-tulipan t3"></span>
+                <span class="estrella-tulipan t4"></span>
+                <span class="estrella-tulipan t5"></span>
+                <span class="estrella-tulipan t6"></span>
+                <span class="estrella-tulipan t7"></span>
+                <span class="estrella-tulipan t8"></span>
+                <span class="estrella-tulipan t9"></span>
+
+                <span class="linea-tulipan linea1"></span>
+                <span class="linea-tulipan linea2"></span>
+                <span class="linea-tulipan linea3"></span>
+                <span class="linea-tulipan linea4"></span>
+                <span class="linea-tulipan linea5"></span>
+                <span class="linea-tulipan linea6"></span>
+                <span class="linea-tulipan linea7"></span>
+                <span class="linea-tulipan linea8"></span>
+
+            </div>
+
+            <div class="texto-tulipan">
+
+                <span class="decoracion-tulipan">✦</span>
+
+                <h2>
+                    Hay flores que no necesitan
+                    ser tocadas para florecer.
+                </h2>
+
+                <p>
+                    Algunas simplemente aparecen
+                    cuando alguien especial deja
+                    un recuerdo en nuestro universo.
+                </p>
+
+                <span class="decoracion-tulipan">🌷</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             ❤️ TE QUIERO
+        ====================================== -->
+
+        <div id="mensaje-te-quiero" class="oculto">
+
+            <div class="corazon-luz">
+                ♥
+            </div>
+
+            <h2>
+                Te quiero
+            </h2>
+
+            <p>
+                Y aunque estas palabras sean
+                sencillas, llevan dentro
+                muchísimo significado.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================
+             💌 CARTA
+        ====================================== -->
+
+        <div id="carta-final" class="oculto">
+
+            <div class="sobre">
+
+                <div class="sobre-tapa"></div>
+
+                <div class="hoja-carta">
+
+                    <h2>
+                        Hay algo que quiero recordarte...
+                    </h2>
+
+                    <p>
+                        No importa cuántas cosas cambien,
+                        ni cuántos caminos tomemos.
+
+                        Quiero que recuerdes que eres
+                        una persona muy especial.
+
+                        Espero que nunca olvides que
+                        hay alguien que desea verte
+                        sonreír, cumplir tus sueños
+                        y seguir adelante.
+
+                        Y cuando algún día sientas
+                        que las cosas se ponen difíciles,
+                        recuerda que Dios siempre
+                        está contigo.
+
+                        Confía en Él.
+                        Todo va a estar bien.
+                    </p>
+
+                    <span class="firma-carta">
+                        Con cariño ✦
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button id="btnCerrarCarta">
+                Guardar carta ✉
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             🌅 AMANECER
+        ====================================== -->
+
+        <div id="amanecer-final" class="oculto">
+
+            <div class="sol-amanecer"></div>
+
+            <div class="cielo-amanecer"></div>
+
+            <div class="montanas-amanecer"></div>
+
+            <div class="mensaje-amanecer">
+
+                <span>
+                    ✦
+                </span>
+
+                <h2>
+                    Y después de toda noche...
+                </h2>
+
+                <p>
+                    siempre llega un nuevo amanecer.
+                </p>
+
+                <strong>
+                    Que nunca te falten razones
+                    para volver a sonreír.
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="apps.js"></script>
+
+</body>
+
+</html>
