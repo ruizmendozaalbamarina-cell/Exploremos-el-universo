@@ -1,0 +1,5451 @@
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #050816;
+    color: white;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   UNIVERSO - PORTADA
+========================================= */
+
+.universo {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            #18234d 0%,
+            #0c1430 35%,
+            #050816 75%,
+            #02030a 100%
+        );
+}
+
+
+/* =========================================
+   ESTRELLAS DE PORTADA
+========================================= */
+
+#estrellas {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.estrella {
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 6px rgba(255,255,255,.9),
+        0 0 12px rgba(180,200,255,.5);
+
+    animation:
+        parpadear
+        3s
+        infinite
+        ease-in-out;
+}
+
+@keyframes parpadear {
+
+    0%,
+    100% {
+        opacity: .25;
+        transform: scale(.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+
+/* =========================================
+   LUNA PORTADA
+========================================= */
+
+.luna {
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    top: 10%;
+    right: 12%;
+
+    border-radius: 50%;
+
+    background: #f3f0ff;
+
+    box-shadow:
+        0 0 25px rgba(220,220,255,.45),
+        0 0 70px rgba(150,150,255,.15);
+
+    opacity: .8;
+}
+
+.luna::after {
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+
+    background: #0a1027;
+
+    left: 35px;
+    top: -10px;
+}
+
+
+/* =========================================
+   PORTADA
+========================================= */
+
+.portada {
+    position: relative;
+
+    z-index: 5;
+
+    width: min(850px, 90%);
+
+    margin: auto;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    text-align: center;
+
+    animation: aparecer 2s ease forwards;
+}
+
+.introduccion {
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+
+    line-height: 1.7;
+
+    color: rgba(235,235,255,.9);
+
+    margin-bottom: 25px;
+
+    opacity: 0;
+
+    animation:
+        aparecerTexto
+        2s
+        ease
+        .5s
+        forwards;
+}
+
+.portada h1 {
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+
+    font-weight: normal;
+
+    letter-spacing: 2px;
+
+    line-height: 1.15;
+
+    text-shadow:
+        0 0 10px rgba(190,190,255,.4),
+        0 0 30px rgba(120,100,255,.25);
+
+    opacity: 0;
+
+    animation:
+        aparecerTexto
+        2s
+        ease
+        1.2s
+        forwards;
+}
+
+.subtitulo {
+    margin-top: 20px;
+
+    font-size: clamp(1rem, 2vw, 1.3rem);
+
+    color: rgba(210,215,255,.7);
+
+    opacity: 0;
+
+    animation:
+        aparecerTexto
+        2s
+        ease
+        1.8s
+        forwards;
+}
+
+
+/* =========================================
+   BOTÓN PORTADA
+========================================= */
+
+#btnComenzar {
+    margin-top: 45px;
+
+    padding: 16px 30px;
+
+    border: 1px solid rgba(220,215,255,.5);
+
+    border-radius: 50px;
+
+    background: rgba(120,100,180,.15);
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 1rem;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+
+    animation:
+        aparecerTexto
+        2s
+        ease
+        2.5s
+        forwards,
+        brilloBoton
+        3s
+        ease-in-out
+        4s
+        infinite;
+
+    transition: transform .3s ease,
+                background .3s ease;
+}
+
+#btnComenzar:hover {
+    background: rgba(150,130,220,.3);
+
+    transform: scale(1.05);
+}
+
+@keyframes brilloBoton {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 15px rgba(150,130,255,.15);
+    }
+
+    50% {
+        box-shadow:
+            0 0 30px rgba(180,160,255,.4);
+    }
+}
+
+
+/* =========================================
+   AVISO
+========================================= */
+
+.aviso {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 50;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(2,4,15,.8);
+
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: .5s ease;
+}
+
+.aviso.mostrar {
+    opacity: 1;
+    visibility: visible;
+}
+
+.aviso-contenido {
+    width: min(500px,100%);
+
+    padding: 40px 30px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(210,205,255,.2);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30,35,80,.95),
+            rgba(10,12,35,.98)
+        );
+
+    box-shadow:
+        0 0 50px rgba(90,70,180,.2);
+
+    transform: translateY(20px);
+
+    transition: .5s ease;
+}
+
+.aviso.mostrar .aviso-contenido {
+    transform: translateY(0);
+}
+
+.icono-aviso {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.aviso h2 {
+    font-size: 1.8rem;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.aviso p {
+    color: rgba(230,230,250,.8);
+
+    line-height: 1.7;
+
+    margin-bottom: 12px;
+}
+
+.aviso .pista {
+    color: rgba(200,190,255,.65);
+
+    font-size: .95rem;
+
+    font-style: italic;
+
+    margin-top: 20px;
+}
+
+#btnExplorar {
+    margin-top: 20px;
+
+    padding: 13px 30px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #7564a8;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 1rem;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+#btnExplorar:hover {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 20px rgba(170,150,255,.4);
+}
+
+
+/* =========================================
+   ANIMACIONES GENERALES
+========================================= */
+
+@keyframes aparecerTexto {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   UNIVERSO - EXPLORACIÓN
+========================================= */
+
+.pagina-universo {
+    background: #02040d;
+    overflow: hidden;
+}
+
+#espacio {
+    position: relative;
+
+    width: 100%;
+    height: 100dvh;
+
+    min-height: 600px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            #17214d 0%,
+            #0b1230 35%,
+            #040817 70%,
+            #010208 100%
+        );
+}
+
+
+/* =========================================
+   ESTRELLAS DEL FONDO
+========================================= */
+
+#estrellas-fondo {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.estrella-fondo {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 5px white;
+
+    animation:
+        parpadeoUniverso
+        var(--duracion)
+        ease-in-out
+        infinite;
+
+    animation-delay: var(--retraso);
+}
+
+@keyframes parpadeoUniverso {
+
+    0%,
+    100% {
+        opacity: .2;
+    }
+
+    50% {
+        opacity: .9;
+    }
+}
+
+
+/* =========================================
+   PARTÍCULAS
+========================================= */
+
+#particulas {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.particula {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #b8b9ff;
+
+    opacity: .4;
+
+    animation:
+        flotarParticula
+        var(--duracion)
+        linear
+        infinite;
+}
+
+@keyframes flotarParticula {
+
+    0% {
+        transform:
+            translateY(100vh)
+            translateX(0);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .5;
+    }
+
+    80% {
+        opacity: .4;
+    }
+
+    100% {
+        transform:
+            translateY(-20vh)
+            translateX(var(--movimiento));
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   LUNA DEL UNIVERSO
+========================================= */
+
+#luna-universo {
+    position: absolute;
+
+    z-index: 8;
+
+    width: 90px;
+    height: 90px;
+
+    top: 10%;
+    right: 10%;
+
+    border-radius: 50%;
+
+    background: #eeeaff;
+
+    box-shadow:
+        0 0 25px rgba(230,230,255,.4),
+        0 0 80px rgba(150,150,255,.15);
+
+    opacity: .8;
+
+    cursor: pointer;
+
+    transition: .5s ease;
+}
+
+#luna-universo::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+
+    background: #101637;
+
+    left: 28px;
+    top: -8px;
+
+    pointer-events: none;
+}
+
+#luna-universo:hover {
+    transform: scale(1.06);
+
+    box-shadow:
+        0 0 35px rgba(230,230,255,.55),
+        0 0 100px rgba(150,150,255,.25);
+}
+
+
+/* =========================================
+   MENSAJE CENTRAL
+========================================= */
+
+#mensaje-exploracion {
+    position: absolute;
+
+    z-index: 4;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 90%;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    transition: 1.5s ease;
+}
+
+#mensaje-exploracion.ocultar {
+    opacity: 0;
+
+    transform:
+        translate(-50%, -55%)
+        scale(.95);
+}
+
+#mensaje-exploracion h1 {
+    font-size: clamp(3rem,8vw,6rem);
+
+    font-weight: normal;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 20px;
+}
+
+#mensaje-exploracion p {
+    color: rgba(220,220,245,.75);
+
+    font-size: clamp(1rem,2vw,1.3rem);
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   HUD
+========================================= */
+
+.hud {
+    position: absolute;
+
+    z-index: 10;
+
+    top: 20px;
+
+    left: 20px;
+    right: 20px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    pointer-events: none;
+}
+
+.contador {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    background: rgba(8,12,35,.55);
+
+    border: 1px solid rgba(210,210,255,.12);
+
+    backdrop-filter: blur(8px);
+
+    color: rgba(245,245,255,.85);
+
+    font-size: .9rem;
+}
+
+
+/* =========================================
+   MENÚ INFERIOR
+========================================= */
+
+.menu-universo {
+    position: absolute;
+
+    z-index: 25;
+
+    bottom: 20px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    display: flex;
+
+    gap: 15px;
+}
+
+.menu-universo button {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 3px;
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(220,215,255,.2);
+
+    background: rgba(10,15,40,.65);
+
+    color: white;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+
+    transition: .3s ease;
+}
+
+.menu-universo button span {
+    font-size: .65rem;
+
+    color: rgba(230,230,250,.7);
+}
+
+.menu-universo button:hover {
+    transform: translateY(-5px);
+
+    background: rgba(80,70,140,.45);
+}
+
+
+/* =========================================
+   ESTRELLAS FUGACES
+========================================= */
+
+#zona-estrellas {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.estrella-fugaz {
+    position: absolute;
+
+    z-index: 20;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 8px white,
+        0 0 18px #aebcff,
+        0 0 30px rgba(180,190,255,.7);
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    animation:
+        pasarEstrella
+        20s
+        linear
+        forwards;
+}
+
+.estrella-fugaz::after {
+    content: "";
+
+    position: absolute;
+
+    width: 110px;
+    height: 3px;
+
+    right: 5px;
+    top: 4px;
+
+    background:
+        linear-gradient(
+            to left,
+            rgba(255,255,255,.9),
+            transparent
+        );
+
+    pointer-events: none;
+}
+
+@keyframes pasarEstrella {
+
+    from {
+        transform:
+            translate(0,0)
+            rotate(-25deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translate(-65vw,45vh)
+            rotate(-25deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   PLANETA 1
+========================================= */
+
+.planeta {
+    position: absolute;
+
+    z-index: 7;
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            #9db7ff,
+            #4455a0 45%,
+            #161c55 100%
+        );
+
+    box-shadow:
+        0 0 25px rgba(100,120,255,.45),
+        0 0 70px rgba(80,80,220,.2);
+
+    cursor: pointer;
+}
+
+.planeta.oculto {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.planeta.visible {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    animation:
+        aparecerPlaneta
+        1.5s
+        ease forwards,
+        flotarPlaneta
+        5s
+        ease-in-out
+        1.5s infinite;
+}
+
+.anillos {
+    position: absolute;
+
+    width: 140px;
+    height: 35px;
+
+    top: 27px;
+    left: -25px;
+
+    border:
+        2px solid
+        rgba(180,190,255,.55);
+
+    border-radius: 50%;
+
+    transform: rotate(-15deg);
+}
+
+@keyframes aparecerPlaneta {
+
+    from {
+        opacity: 0;
+        transform: scale(.2);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes flotarPlaneta {
+
+    0%,
+    100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -12px;
+    }
+}
+
+
+/* =========================================
+   PLANETA 2
+========================================= */
+
+.planeta2 {
+    width: 75px;
+    height: 75px;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffd6f6,
+            #a86bc7 45%,
+            #3b174f 100%
+        );
+
+    box-shadow:
+        0 0 25px rgba(230,150,255,.6),
+        0 0 70px rgba(190,100,255,.3);
+
+    left: 70%;
+    top: 30%;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: scale(.2);
+}
+
+.planeta2.planeta-desbloqueado {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    animation:
+        aparecerPlaneta2
+        2s
+        ease forwards,
+        flotarPlaneta2
+        5s
+        ease-in-out
+        2s infinite;
+}
+
+@keyframes aparecerPlaneta2 {
+
+    from {
+        opacity: 0;
+        transform: scale(.2);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes flotarPlaneta2 {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* =========================================
+   MODALES
+========================================= */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(1,3,12,.75);
+
+    backdrop-filter: blur(10px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: .4s ease;
+}
+
+.modal.mostrar {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+.modal-contenido {
+    position: relative;
+
+    width: min(480px,100%);
+
+    padding: 35px 28px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(220,215,255,.18);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25,31,70,.95),
+            rgba(8,11,30,.98)
+        );
+
+    box-shadow:
+        0 0 60px rgba(80,70,180,.2);
+
+    transform:
+        translateY(20px)
+        scale(.96);
+
+    transition: .4s ease;
+}
+
+.modal.mostrar .modal-contenido {
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+#icono-descubrimiento,
+.icono-pista {
+    font-size: 2.5rem;
+
+    margin-bottom: 15px;
+}
+
+.modal-contenido h2 {
+    font-weight: normal;
+
+    margin-bottom: 15px;
+}
+
+.modal-contenido p {
+    color: rgba(230,230,250,.75);
+
+    line-height: 1.7;
+
+    white-space: pre-line;
+}
+
+#btnContinuar {
+    margin-top: 25px;
+
+    padding: 12px 28px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #7564a8;
+
+    color: white;
+
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+.cerrar {
+    position: absolute;
+
+    top: 12px;
+    right: 16px;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 1.7rem;
+
+    cursor: pointer;
+
+    opacity: .7;
+}
+
+
+/* =========================================
+   DIARIO
+========================================= */
+
+.diario {
+    text-align: left;
+}
+
+.diario h2,
+.diario-intro {
+    text-align: center;
+}
+
+.progreso {
+    margin-top: 25px;
+
+    display: grid;
+
+    gap: 10px;
+}
+
+.progreso div {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 12px 15px;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.04);
+
+    color: rgba(235,235,250,.8);
+}
+
+.progreso strong {
+    color: white;
+}
+
+
+/* =========================================
+   MENSAJE DEL PLANETA
+========================================= */
+
+.mensaje-planeta {
+    position: fixed;
+
+    z-index: 40;
+
+    top: 35%;
+    left: 50%;
+
+    width: min(450px,90%);
+
+    padding: 25px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform:
+        translate(-50%,-50%)
+        scale(.8);
+
+    transition: .8s ease;
+}
+
+.mensaje-planeta.mostrar {
+    opacity: 1;
+
+    transform:
+        translate(-50%,-50%)
+        scale(1);
+}
+
+.mensaje-planeta h2 {
+    font-weight: normal;
+
+    margin-bottom: 12px;
+}
+
+.mensaje-planeta p {
+    color: rgba(230,230,250,.7);
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   🌷 FLOR DE LOS RECUERDOS
+========================================= */
+
+#flor-recuerdos {
+    position: absolute;
+
+    width: 130px;
+    height: 160px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    z-index: 20;
+
+    cursor: pointer;
+
+    transition:
+        transform .5s ease,
+        filter .5s ease;
+}
+
+
+/* =========================================
+   🌷 FLOR
+========================================= */
+
+.flor-luz {
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    left: 20px;
+    top: 20px;
+
+    animation:
+        flotarFlor
+        4s
+        ease-in-out
+        infinite;
+
+    filter:
+        drop-shadow(0 0 8px rgba(255,180,240,.9))
+        drop-shadow(0 0 20px rgba(190,120,255,.7))
+        drop-shadow(0 0 40px rgba(130,80,255,.5));
+}
+
+
+/* =========================================
+   🌷 PÉTALOS
+========================================= */
+
+.petalo {
+    position: absolute;
+
+    width: 38px;
+    height: 55px;
+
+    left: 26px;
+    top: 17px;
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    background:
+        radial-gradient(
+            circle at 50% 80%,
+            #fff6ff,
+            #e9b8ff 35%,
+            #a95cff 75%,
+            #6420a8
+        );
+
+    transform-origin:
+        50% 100%;
+}
+
+.petalo1 {
+    transform:
+        rotate(0deg)
+        translateY(-20px);
+}
+
+.petalo2 {
+    transform:
+        rotate(72deg)
+        translateY(-20px);
+}
+
+.petalo3 {
+    transform:
+        rotate(144deg)
+        translateY(-20px);
+}
+
+.petalo4 {
+    transform:
+        rotate(216deg)
+        translateY(-20px);
+}
+
+.petalo5 {
+    transform:
+        rotate(288deg)
+        translateY(-20px);
+}
+
+
+/* =========================================
+   ✨ CENTRO DE LA FLOR
+========================================= */
+
+.centro-flor {
+    position: absolute;
+
+    width: 27px;
+    height: 27px;
+
+    left: 31px;
+    top: 31px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #fffbd1,
+            #ffd86b 45%,
+            #ffae00
+        );
+
+    box-shadow:
+        0 0 8px #fff5a8,
+        0 0 18px #ffd45c,
+        0 0 30px rgba(255,190,50,.8);
+
+    z-index: 5;
+}
+
+
+/* =========================================
+   ✨ BRILLO DE LA FLOR
+========================================= */
+
+.brillo-flor {
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    left: 10px;
+    top: 10px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(230,170,255,.20),
+            rgba(170,100,255,.08) 45%,
+            transparent 70%
+        );
+
+    animation:
+        brilloFlor
+        3s
+        ease-in-out
+        infinite;
+
+    pointer-events: none;
+}
+
+@keyframes brilloFlor {
+
+    0% {
+        transform: scale(.85);
+        opacity: .5;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(.85);
+        opacity: .5;
+    }
+}
+
+
+/* =========================================
+   🌌 ANIMACIÓN DE LA FLOR
+========================================= */
+
+@keyframes flotarFlor {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(-2deg);
+    }
+
+    50% {
+        transform:
+            translateY(-10px)
+            rotate(2deg);
+    }
+
+    100% {
+        transform:
+            translateY(0)
+            rotate(-2deg);
+    }
+}
+
+
+/* =========================================
+   🌷 EFECTO AL TOCAR LA FLOR
+========================================= */
+
+#flor-recuerdos:hover {
+
+    transform:
+        translate(-50%, -50%)
+        scale(1.12);
+
+    filter:
+        brightness(1.25);
+}
+
+
+/* =========================================
+   ELEMENTOS OCULTOS
+========================================= */
+
+.oculto {
+    display: none !important;
+}
+
+
+/* =========================================================
+   📖 LIBRO DE LOS RECUERDOS
+========================================================= */
+
+.libro-recuerdos {
+    position: absolute;
+
+    width: 210px;
+    height: 150px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    z-index: 80;
+
+    perspective: 1600px;
+
+    cursor: pointer;
+
+    transition:
+        transform 1s cubic-bezier(.22,.61,.36,1),
+        opacity .8s ease,
+        filter .8s ease;
+}
+
+
+/* =========================================
+   LIBRO CERRADO - FLOTACIÓN
+========================================= */
+
+.libro-recuerdos.libro-cerrado-flotando {
+    animation:
+        flotarLibroCerrado
+        4s
+        ease-in-out
+        infinite;
+}
+
+
+/*
+   IMPORTANTE:
+   No usamos :not(.libro-abierto) para la animación,
+   porque podía interferir con el cierre mediante JavaScript.
+*/
+
+@keyframes flotarLibroCerrado {
+
+    0%,
+    100% {
+        transform:
+            translate(-50%, -50%)
+            translateY(0)
+            rotate(-1deg);
+    }
+
+    50% {
+        transform:
+            translate(-50%, -50%)
+            translateY(-9px)
+            rotate(1deg);
+    }
+}
+
+
+/* =========================================
+   EFECTO AL PASAR SOBRE EL LIBRO CERRADO
+========================================= */
+
+.libro-recuerdos:not(.libro-abierto):hover {
+
+    transform:
+        translate(-50%, -50%)
+        translateY(-6px)
+        scale(1.025);
+
+    filter:
+        drop-shadow(
+            0 18px 25px rgba(0,0,0,.45)
+        );
+}
+
+
+/* =========================================
+   📕 LIBRO CERRADO
+========================================= */
+
+.libro-cerrado {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    overflow: hidden;
+
+    border-radius:
+        5px
+        12px
+        12px
+        5px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #24120d 0%,
+            #4a2618 12%,
+            #70432a 45%,
+            #4b2718 75%,
+            #24120d 100%
+        );
+
+    border:
+        2px solid rgba(190,139,82,.8);
+
+    box-shadow:
+
+        0 18px 35px rgba(0,0,0,.65),
+
+        0 0 20px rgba(178,130,75,.12),
+
+        inset 7px 0 12px rgba(0,0,0,.5),
+
+        inset -5px 0 10px rgba(255,220,160,.12);
+
+    transition:
+        transform .9s cubic-bezier(.22,.61,.36,1),
+        opacity .7s ease;
+}
+
+
+/* =========================================
+   📚 LOMO
+========================================= */
+
+.libro-lomo {
+
+    position: relative;
+
+    width: 25px;
+    height: 100%;
+
+    flex-shrink: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #1d0c08,
+            #5b321e 35%,
+            #8a5632 50%,
+            #492317 70%,
+            #210d09
+        );
+
+    border-right:
+        2px solid
+        rgba(210,160,95,.65);
+
+    box-shadow:
+        inset -5px 0 8px rgba(0,0,0,.5);
+}
+
+.libro-lomo::before,
+.libro-lomo::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 5px;
+    right: 5px;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(218,169,103,.65),
+            transparent
+        );
+}
+
+.libro-lomo::before {
+    top: 18px;
+}
+
+.libro-lomo::after {
+    bottom: 18px;
+}
+
+
+/* =========================================
+   📜 PORTADA
+========================================= */
+
+.libro-portada {
+
+    position: relative;
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 18px;
+
+    overflow: hidden;
+
+    color: #efd8a8;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(205,160,91,.20),
+            transparent 50%
+        ),
+
+        linear-gradient(
+            145deg,
+            rgba(123,72,39,.25),
+            transparent 60%
+        );
+}
+
+.libro-portada::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 10px;
+
+    border:
+        1px solid
+        rgba(218,174,112,.55);
+
+    border-radius: 4px;
+
+    pointer-events: none;
+}
+
+.libro-portada::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 15px;
+
+    border:
+        1px solid
+        rgba(218,174,112,.18);
+
+    border-radius: 3px;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   DECORACIONES DEL LIBRO
+========================================= */
+
+.decoracion-libro {
+
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 17px;
+
+    color: #dcb26e;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 5px rgba(235,190,115,.4);
+
+    opacity: .9;
+}
+
+
+/* =========================================
+   TÍTULO DE LA PORTADA
+========================================= */
+
+.libro-portada h2 {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin:
+        9px
+        0
+        6px;
+
+    font-family:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Palatino,
+        Georgia,
+        serif;
+
+    font-size: 19px;
+
+    font-weight: normal;
+
+    line-height: 1.25;
+
+    letter-spacing: 1px;
+
+    color: #f1ddb4;
+
+    text-shadow:
+        2px 2px 3px rgba(0,0,0,.7),
+        0 0 8px rgba(225,185,120,.18);
+}
+
+
+/* =========================================
+   TEXTO PARA TI
+========================================= */
+
+.libro-portada p {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin: 0;
+
+    font-family:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Georgia,
+        serif;
+
+    font-size: 12px;
+
+    font-style: italic;
+
+    letter-spacing: .5px;
+
+    color: #d5b27e;
+}
+
+
+/* =========================================================
+   📖 LIBRO ABIERTO
+========================================================= */
+
+.libro-abierto {
+
+    position: fixed;
+
+    left: 50% !important;
+    top: 50% !important;
+
+    width: min(680px, 88vw);
+
+    height: min(455px, 72vh);
+
+    transform:
+        translate(-50%, -50%)
+        scale(1) !important;
+
+    z-index: 200;
+
+    cursor: default;
+
+    filter:
+        drop-shadow(
+            0 25px 45px
+            rgba(0,0,0,.55)
+        );
+
+    transition:
+        transform .8s ease,
+        opacity .8s ease;
+}
+
+
+/* =========================================
+   OCULTAR PORTADA AL ABRIR
+========================================= */
+
+.libro-abierto .libro-cerrado {
+
+    opacity: 0;
+
+    transform:
+        rotateY(-90deg)
+        scale(.85);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   📚 CONTENIDO DEL LIBRO
+========================================= */
+
+.libro-contenido {
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding-bottom: 62px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   📜 PÁGINAS
+========================================= */
+
+.libro-contenido .pagina-libro {
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+
+    height:
+        calc(100% - 62px);
+
+    box-sizing: border-box;
+
+    padding:
+        38px
+        65px;
+
+    overflow-y: auto;
+
+    border:
+        1px solid
+        rgba(125,88,49,.65);
+
+    background:
+
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(116,76,32,.10),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(116,76,32,.08),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255,250,225,.25),
+            transparent 70%
+        ),
+
+        #ead9b7;
+
+    color: #493321;
+
+    box-shadow:
+
+        inset 0 0 35px
+        rgba(91,58,25,.20),
+
+        inset 0 0 8px
+        rgba(255,245,215,.45),
+
+        0 15px 35px
+        rgba(0,0,0,.48);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform:
+        scale(.96)
+        rotateY(5deg);
+
+    transition:
+        opacity .55s ease,
+        transform .55s ease,
+        visibility .55s ease;
+}
+
+
+/* =========================================
+   TEXTURA DE PAPEL
+========================================= */
+
+.libro-contenido .pagina-libro::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 11px;
+
+    border:
+        1px solid
+        rgba(106,72,37,.28);
+
+    pointer-events: none;
+
+    border-radius: 2px;
+}
+
+
+/* =========================================
+   MANCHAS DEL PAPEL
+========================================= */
+
+.libro-contenido .pagina-libro::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    right: -40px;
+    bottom: -40px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(111,74,33,.10),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   PÁGINA ACTIVA
+========================================= */
+
+.libro-contenido
+.pagina-libro.pagina-activa {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform:
+        scale(1)
+        rotateY(0deg);
+}
+
+
+/* =========================================
+   TÍTULO DE LA PÁGINA
+========================================= */
+
+.libro-contenido
+.pagina-libro h2 {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin:
+        0
+        auto
+        22px;
+
+    max-width: 560px;
+
+    text-align: center;
+
+    font-family:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Palatino,
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            22px,
+            3vw,
+            30px
+        );
+
+    font-weight: normal;
+
+    line-height: 1.25;
+
+    letter-spacing: .5px;
+
+    color: #4a2d1c;
+
+    text-shadow:
+        1px 1px 1px
+        rgba(255,255,255,.55);
+}
+
+.libro-contenido
+.pagina-libro h2::after {
+
+    content: "✦";
+
+    display: block;
+
+    margin-top: 9px;
+
+    font-size: 13px;
+
+    color: #9a7040;
+
+    opacity: .8;
+}
+
+
+/* =========================================
+   TEXTO DE LAS PÁGINAS
+========================================= */
+
+.libro-contenido
+.pagina-libro p {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 545px;
+
+    margin:
+        0
+        auto;
+
+    font-family:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Palatino,
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            15px,
+            2vw,
+            18px
+        );
+
+    line-height: 1.85;
+
+    text-align: center;
+
+    color: #4b3625;
+
+    white-space: pre-line;
+}
+
+
+/* =========================================
+   FRASE FINAL DENTRO DEL LIBRO
+========================================= */
+
+.libro-contenido
+.pagina-libro .frase-final {
+
+    position: relative;
+
+    max-width: 480px;
+
+    margin:
+        28px
+        auto
+        0;
+
+    padding:
+        18px
+        22px;
+
+    font-family:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            14px,
+            1.8vw,
+            17px
+        );
+
+    font-style: italic;
+
+    line-height: 1.7;
+
+    color: #654322;
+
+    background:
+        rgba(255,248,220,.38);
+
+    border-top:
+        1px solid
+        rgba(145,103,54,.45);
+
+    border-bottom:
+        1px solid
+        rgba(145,103,54,.45);
+
+    box-shadow:
+        0 0 18px
+        rgba(120,80,30,.08);
+}
+
+.libro-contenido
+.pagina-libro .frase-final::before {
+
+    content: "✧";
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 18px;
+
+    color: #a27843;
+}
+
+
+/* =========================================
+   FIRMA
+========================================= */
+
+.libro-contenido
+.pagina-libro .firma {
+
+    display: block;
+
+    margin-top: 18px;
+
+    text-align: center;
+
+    font-family:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Georgia,
+        serif;
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    color: #89643c;
+
+    opacity: .85;
+}
+
+
+/* =========================================================
+   📖 BARRA DE NAVEGACIÓN
+========================================================= */
+
+.libro-contenido .navegacion-libro {
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    z-index: 20;
+}
+
+
+/* =========================================
+   BOTONES DE NAVEGACIÓN
+========================================= */
+
+.libro-contenido
+.navegacion-libro button {
+
+    border:
+        1px solid
+        rgba(181,139,87,.75);
+
+    border-radius: 20px;
+
+    padding:
+        7px
+        15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #745039,
+            #543522
+        );
+
+    color: #f1dfbd;
+
+    font-family:
+        "Palatino Linotype",
+        Georgia,
+        serif;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 10px
+        rgba(0,0,0,.30);
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.libro-contenido
+.navegacion-libro button:hover {
+
+    transform:
+        translateY(-2px);
+
+    background:
+        linear-gradient(
+            145deg,
+            #896044,
+            #65432b
+        );
+
+    box-shadow:
+        0 6px 14px
+        rgba(0,0,0,.35);
+}
+
+.libro-contenido
+.navegacion-libro button:disabled {
+
+    opacity: .35;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+}
+
+
+/* =========================================
+   CONTADOR DE PÁGINA
+========================================= */
+
+#numero-pagina {
+
+    min-width: 52px;
+
+    padding:
+        6px
+        10px;
+
+    border-radius: 16px;
+
+    background:
+        rgba(74,45,27,.85);
+
+    color: #efd9ae;
+
+    font-family:
+        "Palatino Linotype",
+        Georgia,
+        serif;
+
+    font-size: 12px;
+
+    text-align: center;
+
+    border:
+        1px solid
+        rgba(181,139,87,.45);
+
+    box-shadow:
+        inset 0 1px 2px
+        rgba(255,255,255,.08);
+}
+
+
+/* =========================================
+   ❌ BOTÓN CERRAR LIBRO
+========================================= */
+
+#btnCerrarLibro {
+
+    position: absolute;
+
+    right: 10px;
+
+    bottom: 58px;
+
+    z-index: 30;
+
+    border:
+        1px solid
+        rgba(165,120,73,.65);
+
+    border-radius: 14px;
+
+    padding:
+        5px
+        10px;
+
+    background:
+        rgba(66,40,25,.88);
+
+    color: #e8cda0;
+
+    font-family:
+        "Palatino Linotype",
+        Georgia,
+        serif;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    opacity: .8;
+
+    transition:
+        .25s ease;
+}
+
+#btnCerrarLibro:hover {
+
+    opacity: 1;
+
+    background:
+        rgba(91,55,33,.95);
+
+    transform:
+        translateY(-1px);
+}
+
+
+/* =========================================================
+   🌌 ESTADO DE CIERRE DEL LIBRO
+========================================================= */
+
+/*
+   Se mantienen las dos clases por compatibilidad
+   con el JavaScript anterior.
+*/
+
+.libro-recuerdos.libro-cerrando,
+.libro-recuerdos.libro-cerrandose {
+
+    transform:
+        translate(-50%, -50%)
+        scale(.82)
+        translateY(10px);
+
+    opacity: .92;
+
+    filter:
+        drop-shadow(
+            0 15px 25px
+            rgba(0,0,0,.45)
+        );
+
+    animation: none;
+}
+
+
+/* =========================================================
+   ✨ FRASE AL CERRAR EL LIBRO
+========================================================= */
+
+/*
+   Se mantiene esta clase por si el HTML utiliza
+   .frase-cierre-libro
+*/
+
+.frase-cierre-libro {
+
+    position: fixed;
+
+    z-index: 150;
+
+    left: 50%;
+
+    bottom: 18%;
+
+    width: min(520px, 88%);
+
+    transform:
+        translate(-50%, 20px)
+        scale(.96);
+
+    text-align: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    color: #ead9c0;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.frase-cierre-libro.mostrar {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translate(-50%, 0)
+        scale(1);
+}
+
+.frase-cierre-libro::before {
+
+    content: "✦";
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 18px;
+
+    color: #d6b77c;
+
+    opacity: .75;
+
+    animation:
+        brilloFrase
+        3s
+        ease-in-out
+        infinite;
+}
+
+.frase-cierre-libro span {
+
+    display: block;
+
+    font-size:
+        clamp(
+            17px,
+            3vw,
+            23px
+        );
+
+    font-style: italic;
+
+    line-height: 1.6;
+
+    color:
+        rgba(
+            235,
+            222,
+            200,
+            .82
+        );
+
+    margin-bottom: 8px;
+}
+
+.frase-cierre-libro strong {
+
+    display: block;
+
+    font-size:
+        clamp(
+            19px,
+            3.5vw,
+            27px
+        );
+
+    font-weight: normal;
+
+    line-height: 1.5;
+
+    color: #f2dfbd;
+
+    text-shadow:
+        0 0 8px rgba(220,190,140,.18),
+        0 0 20px rgba(150,120,80,.12);
+}
+
+
+/* =========================================
+   ✨ OTRAS VERSIONES DE FRASE DE CIERRE
+   Se conservan por compatibilidad con HTML
+========================================= */
+
+#frase-cierre-libro,
+#fraseCierre,
+#frase-final-libro {
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   #frase-cierre-libro
+========================================= */
+
+#frase-cierre-libro {
+
+    position: fixed;
+
+    left: 50%;
+    top: 50%;
+
+    width: min(520px, 82vw);
+
+    transform:
+        translate(-50%, -50%)
+        translateY(20px)
+        scale(.92);
+
+    z-index: 150;
+
+    text-align: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(.22,.61,.36,1),
+        visibility 1.2s ease;
+}
+
+#frase-cierre-libro.mostrar {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%)
+        translateY(0)
+        scale(1);
+}
+
+#frase-cierre-libro p {
+
+    margin: 0 auto;
+
+    font-family:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Palatino,
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            18px,
+            3vw,
+            27px
+        );
+
+    line-height: 1.65;
+
+    font-style: italic;
+
+    letter-spacing: .3px;
+
+    color:
+        rgba(245,242,255,.95);
+
+    text-shadow:
+        0 0 10px rgba(200,190,255,.35),
+        0 2px 8px rgba(0,0,0,.5);
+}
+
+.frase-cierre-pequena {
+
+    display: block;
+
+    margin-top: 18px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            12px,
+            1.8vw,
+            15px
+        );
+
+    letter-spacing: 1px;
+
+    color: rgba(215,207,240,.65);
+
+    font-style: italic;
+}
+
+
+/* =========================================
+   #fraseCierre
+========================================= */
+
+#fraseCierre {
+
+    position: fixed;
+
+    z-index: 150;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(520px, 85vw);
+
+    transform:
+        translate(-50%, -50%)
+        translateY(20px)
+        scale(.92);
+
+    text-align: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease,
+        visibility 1.2s ease;
+}
+
+#fraseCierre.mostrar {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%)
+        translateY(0)
+        scale(1);
+}
+
+#fraseCierre span {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    font-size: 24px;
+
+    color: #eee6ff;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 18px #b9a7ff,
+        0 0 35px rgba(180,150,255,.7);
+
+    animation:
+        estrellaCierre
+        3s
+        ease-in-out
+        infinite;
+}
+
+#fraseCierre p {
+
+    margin: 0;
+
+    font-family:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Palatino,
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            18px,
+            3vw,
+            27px
+        );
+
+    line-height: 1.65;
+
+    font-style: italic;
+
+    letter-spacing: .3px;
+
+    color:
+        rgba(245,242,255,.95);
+
+    text-shadow:
+        0 0 10px rgba(210,200,255,.35),
+        0 2px 8px rgba(0,0,0,.6);
+}
+
+@keyframes estrellaCierre {
+
+    0%,
+    100% {
+        opacity: .55;
+        transform: scale(.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+
+/* =========================================
+   #frase-final-libro
+========================================= */
+
+#frase-final-libro {
+
+    position: fixed;
+
+    z-index: 90;
+
+    left: 50%;
+
+    bottom: 17%;
+
+    width: min(500px, 85vw);
+
+    text-align: center;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transform:
+        translate(-50%, 15px)
+        scale(.96);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+#frase-final-libro.mostrar {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0)
+        scale(1);
+}
+
+#frase-final-libro p {
+
+    margin: 8px auto;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(
+            17px,
+            3vw,
+            24px
+        );
+
+    font-style: italic;
+
+    line-height: 1.6;
+
+    letter-spacing: .4px;
+
+    color:
+        rgba(239,224,190,.92);
+
+    text-shadow:
+        0 0 8px rgba(210,185,130,.25),
+        0 2px 5px rgba(0,0,0,.7);
+}
+
+.frase-decoracion {
+
+    display: inline-block;
+
+    font-size: 13px;
+
+    color:
+        rgba(218,180,112,.8);
+
+    text-shadow:
+        0 0 10px rgba(218,180,112,.5);
+
+    animation:
+        brilloFrase
+        3s
+        ease-in-out
+        infinite;
+}
+
+
+/* =========================================
+   ✨ ANIMACIÓN ÚNICA DE BRILLO
+========================================= */
+
+@keyframes brilloFrase {
+
+    0%,
+    100% {
+        opacity: .45;
+
+        transform:
+            scale(.9);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform:
+            scale(1.15);
+    }
+}
+
+
+/* =========================================================
+   📱 TELÉFONOS
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .universo {
+        min-height: 100dvh;
+    }
+
+
+    /* -----------------------------------------
+       LUNA PORTADA
+    ----------------------------------------- */
+
+    .luna {
+
+        width: 75px;
+        height: 75px;
+
+        top: 8%;
+        right: 8%;
+    }
+
+    .luna::after {
+
+        width: 75px;
+        height: 75px;
+
+        left: 22px;
+        top: -7px;
+    }
+
+
+    /* -----------------------------------------
+       PORTADA
+    ----------------------------------------- */
+
+    .portada {
+        width: 88%;
+    }
+
+    .introduccion {
+        font-size: 1.15rem;
+    }
+
+    .portada h1 {
+
+        font-size: 2.25rem;
+
+        letter-spacing: 1px;
+    }
+
+    .subtitulo {
+        font-size: .95rem;
+    }
+
+    #btnComenzar {
+
+        width: 90%;
+
+        padding: 15px 20px;
+
+        font-size: .95rem;
+    }
+
+
+    /* -----------------------------------------
+       AVISO
+    ----------------------------------------- */
+
+    .aviso-contenido {
+        padding: 30px 22px;
+    }
+
+    .aviso h2 {
+        font-size: 1.5rem;
+    }
+
+
+    /* -----------------------------------------
+       LUNA UNIVERSO
+    ----------------------------------------- */
+
+    #luna-universo {
+
+        width: 65px;
+        height: 65px;
+
+        top: 9%;
+        right: 8%;
+    }
+
+    #luna-universo::after {
+
+        width: 65px;
+        height: 65px;
+
+        left: 20px;
+        top: -6px;
+    }
+
+
+    /* -----------------------------------------
+       HUD
+    ----------------------------------------- */
+
+    .hud {
+
+        top: 12px;
+
+        left: 12px;
+        right: 12px;
+    }
+
+    .contador {
+
+        padding: 7px 11px;
+
+        font-size: .78rem;
+    }
+
+
+    /* -----------------------------------------
+       MENÚ
+    ----------------------------------------- */
+
+    .menu-universo {
+        bottom: 15px;
+    }
+
+    .menu-universo button {
+
+        width: 58px;
+        height: 58px;
+    }
+
+
+    /* -----------------------------------------
+       MODALES
+    ----------------------------------------- */
+
+    .modal-contenido {
+        padding: 30px 22px;
+    }
+
+
+    /* -----------------------------------------
+       PLANETA
+    ----------------------------------------- */
+
+    .planeta {
+
+        width: 65px;
+        height: 65px;
+    }
+
+    .anillos {
+
+        width: 105px;
+        height: 28px;
+
+        left: -20px;
+        top: 18px;
+    }
+
+
+    /* -----------------------------------------
+       FLOR
+    ----------------------------------------- */
+
+    #flor-recuerdos {
+
+        width: 120px;
+        height: 150px;
+    }
+
+    .flor-luz {
+        transform: scale(.9);
+    }
+
+
+    /* -----------------------------------------
+       LIBRO CERRADO
+    ----------------------------------------- */
+
+    .libro-recuerdos {
+
+        width: 245px;
+
+        height: 175px;
+    }
+
+    .libro-portada h2 {
+
+        font-size: 16px;
+
+        letter-spacing: .5px;
+    }
+
+    .libro-portada p {
+        font-size: 10px;
+    }
+
+    .decoracion-libro {
+
+        font-size: 14px;
+
+        letter-spacing: 3px;
+    }
+
+
+    /* -----------------------------------------
+       LIBRO ABIERTO
+    ----------------------------------------- */
+
+    .libro-abierto {
+
+        width: 91vw;
+
+        height: 72vh;
+
+        max-height: 560px;
+    }
+
+    .libro-contenido
+    .pagina-libro {
+
+        height:
+            calc(100% - 67px);
+
+        padding:
+            30px
+            22px;
+    }
+
+    .libro-contenido
+    .pagina-libro h2 {
+
+        font-size: 21px;
+
+        margin-bottom: 17px;
+    }
+
+    .libro-contenido
+    .pagina-libro p {
+
+        font-size: 14px;
+
+        line-height: 1.72;
+    }
+
+    .libro-contenido
+    .pagina-libro .frase-final {
+
+        margin-top: 22px;
+
+        padding:
+            14px
+            15px;
+
+        font-size: 13px;
+
+        line-height: 1.6;
+    }
+
+    .libro-contenido
+    .pagina-libro .firma {
+
+        font-size: 12px;
+
+        margin-top: 14px;
+    }
+
+
+    /* -----------------------------------------
+       NAVEGACIÓN DEL LIBRO
+    ----------------------------------------- */
+
+    .libro-contenido
+    .navegacion-libro {
+
+        height: 62px;
+
+        gap: 6px;
+    }
+
+    .libro-contenido
+    .navegacion-libro button {
+
+        padding:
+            6px
+            9px;
+
+        font-size: 11px;
+    }
+
+    #numero-pagina {
+
+        min-width: 43px;
+
+        padding:
+            6px
+            7px;
+
+        font-size: 10px;
+    }
+
+    #btnCerrarLibro {
+
+        bottom: 64px;
+
+        right: 5px;
+
+        padding:
+            5px
+            8px;
+
+        font-size: 9px;
+    }
+
+
+    /* -----------------------------------------
+       FRASE DE CIERRE
+    ----------------------------------------- */
+
+    .frase-cierre-libro {
+
+        bottom: 20%;
+
+        width: 86%;
+    }
+
+    .frase-cierre-libro span {
+
+        font-size: 16px;
+
+        line-height: 1.5;
+    }
+
+    .frase-cierre-libro strong {
+
+        font-size: 19px;
+
+        line-height: 1.45;
+    }
+
+    .frase-cierre-libro::before {
+
+        font-size: 15px;
+    }
+
+    #frase-cierre-libro {
+
+        width: 84vw;
+    }
+
+    #frase-cierre-libro p {
+
+        font-size: 17px;
+
+        line-height: 1.6;
+    }
+
+    .frase-cierre-pequena {
+
+        font-size: 11px;
+
+        margin-top: 14px;
+    }
+
+    #fraseCierre {
+
+        width: 82vw;
+    }
+
+    #fraseCierre p {
+
+        font-size: 17px;
+
+        line-height: 1.6;
+    }
+
+    #fraseCierre span {
+
+        font-size: 20px;
+
+        margin-bottom: 14px;
+    }
+
+    #frase-final-libro {
+
+        bottom: 20%;
+
+        width: 84vw;
+    }
+
+    #frase-final-libro p {
+
+        font-size: 16px;
+
+        line-height: 1.55;
+    }
+}
+
+
+/* =========================================================
+   📱 TELÉFONOS MUY PEQUEÑOS
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .libro-recuerdos {
+
+        width: 175px;
+
+        height: 125px;
+    }
+
+    .libro-abierto {
+
+        width: 94vw;
+
+        height: 74vh;
+    }
+
+    .libro-contenido
+    .pagina-libro {
+
+        padding:
+            26px
+            17px;
+    }
+
+    .libro-contenido
+    .pagina-libro h2 {
+
+        font-size: 19px;
+    }
+
+    .libro-contenido
+    .pagina-libro p {
+
+        font-size: 13px;
+
+        line-height: 1.65;
+    }
+}
+
+
+/* =========================================================
+   🌙 REDUCCIÓN DE MOVIMIENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .libro-recuerdos,
+    .libro-cerrado,
+    .libro-contenido .pagina-libro,
+    .libro-contenido
+    .navegacion-libro button {
+
+        transition-duration: .01ms;
+    }
+
+    .libro-recuerdos.libro-cerrado-flotando {
+
+        animation: none;
+    }
+
+    .frase-cierre-libro::before,
+    .frase-decoracion,
+    #fraseCierre span {
+
+        animation: none;
+    }
+}
+
+/* =========================================================
+   🌷 CONSTELACIÓN DEL TULIPÁN
+========================================================= */
+
+#constelacion-tulipan {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 220;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(45,35,95,.55),
+            rgba(2,4,15,.96)
+        );
+
+    opacity: 1;
+
+    animation:
+        aparecerTulipan
+        2s
+        ease
+        forwards;
+}
+
+
+.estrellas-tulipan {
+
+    position: absolute;
+
+    width: min(360px, 80vw);
+
+    height: min(500px, 75vh);
+
+    left: 50%;
+
+    top: 48%;
+
+    transform:
+        translate(-50%, -50%);
+}
+
+
+.estrella-tulipan {
+
+    position: absolute;
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 8px white,
+        0 0 18px #b9a7ff,
+        0 0 30px rgba(180,150,255,.8);
+
+    animation:
+        brilloTulipan
+        2.5s
+        ease-in-out
+        infinite;
+}
+
+
+/* POSICIONES */
+
+.t1 {
+    left: 48%;
+    top: 5%;
+}
+
+.t2 {
+    left: 32%;
+    top: 16%;
+}
+
+.t3 {
+    left: 65%;
+    top: 18%;
+}
+
+.t4 {
+    left: 25%;
+    top: 30%;
+}
+
+.t5 {
+    left: 50%;
+    top: 32%;
+}
+
+.t6 {
+    left: 75%;
+    top: 31%;
+}
+
+.t7 {
+    left: 34%;
+    top: 47%;
+}
+
+.t8 {
+    left: 65%;
+    top: 48%;
+}
+
+.t9 {
+    left: 50%;
+    top: 65%;
+}
+
+
+/* =========================================
+   LÍNEAS DEL TULIPÁN
+========================================= */
+
+.linea-tulipan {
+
+    position: absolute;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(190,180,255,.7),
+            transparent
+        );
+
+    transform-origin: left center;
+
+    opacity: .6;
+}
+
+
+.linea1 {
+    width: 75px;
+    left: 32%;
+    top: 16%;
+    transform: rotate(25deg);
+}
+
+.linea2 {
+    width: 90px;
+    left: 32%;
+    top: 16%;
+    transform: rotate(8deg);
+}
+
+.linea3 {
+    width: 65px;
+    left: 25%;
+    top: 30%;
+    transform: rotate(5deg);
+}
+
+.linea4 {
+    width: 90px;
+    left: 25%;
+    top: 30%;
+    transform: rotate(30deg);
+}
+
+.linea5 {
+    width: 80px;
+    left: 50%;
+    top: 32%;
+    transform: rotate(-5deg);
+}
+
+.linea6 {
+    width: 75px;
+    left: 50%;
+    top: 32%;
+    transform: rotate(35deg);
+}
+
+.linea7 {
+    width: 80px;
+    left: 34%;
+    top: 47%;
+    transform: rotate(28deg);
+}
+
+.linea8 {
+    width: 75px;
+    left: 50%;
+    top: 65%;
+    transform: rotate(-55deg);
+}
+
+
+/* =========================================
+   TEXTO TULIPÁN
+========================================= */
+
+.texto-tulipan {
+
+    position: absolute;
+
+    bottom: 9%;
+
+    width: min(500px, 85%);
+
+    text-align: center;
+
+    color: white;
+
+    animation:
+        aparecerTextoTulipan
+        2s
+        ease
+        1s
+        both;
+}
+
+
+.texto-tulipan h2 {
+
+    margin: 12px 0;
+
+    font-size:
+        clamp(
+            20px,
+            4vw,
+            30px
+        );
+
+    font-weight: normal;
+
+    line-height: 1.4;
+
+    text-shadow:
+        0 0 15px rgba(190,170,255,.35);
+}
+
+
+.texto-tulipan p {
+
+    color:
+        rgba(
+            225,
+            220,
+            245,
+            .72
+        );
+
+    font-size:
+        clamp(
+            13px,
+            2vw,
+            17px
+        );
+
+    line-height: 1.7;
+}
+
+
+.decoracion-tulipan {
+
+    font-size: 20px;
+
+    color: #ddd4ff;
+
+    text-shadow:
+        0 0 12px #b9a7ff;
+}
+
+
+@keyframes brilloTulipan {
+
+    0%,
+    100% {
+        opacity: .35;
+        transform: scale(.75);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.35);
+    }
+}
+
+
+@keyframes aparecerTulipan {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes aparecerTextoTulipan {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   ❤️ MENSAJE TE QUIERO
+========================================================= */
+
+#mensaje-te-quiero {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 230;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(75,35,100,.5),
+            rgba(3,5,18,.97)
+        );
+
+    animation:
+        aparecerTeQuiero
+        2s
+        ease
+        forwards;
+}
+
+
+.corazon-luz {
+
+    font-size:
+        clamp(
+            60px,
+            15vw,
+            110px
+        );
+
+    color: #ffb8dc;
+
+    text-shadow:
+        0 0 10px #fff,
+        0 0 25px #ff9dcc,
+        0 0 50px rgba(255,100,190,.8);
+
+    animation:
+        latidoCorazon
+        2s
+        ease-in-out
+        infinite;
+}
+
+
+#mensaje-te-quiero h2 {
+
+    margin-top: 10px;
+
+    font-size:
+        clamp(
+            38px,
+            10vw,
+            75px
+        );
+
+    font-weight: normal;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 20px rgba(255,180,220,.5);
+}
+
+
+#mensaje-te-quiero p {
+
+    width: min(500px, 90%);
+
+    margin-top: 20px;
+
+    color:
+        rgba(
+            235,
+            225,
+            245,
+            .75
+        );
+
+    font-size:
+        clamp(
+            14px,
+            2.5vw,
+            18px
+        );
+
+    line-height: 1.8;
+}
+
+
+@keyframes latidoCorazon {
+
+    0%,
+    100% {
+        transform: scale(.95);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+
+@keyframes aparecerTeQuiero {
+
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================================
+   💌 CARTA
+========================================================= */
+
+#carta-final {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 240;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(
+            3,
+            5,
+            18,
+            .94
+        );
+
+    backdrop-filter: blur(10px);
+
+    animation:
+        aparecerCarta
+        1.2s
+        ease
+        forwards;
+}
+
+
+.sobre {
+
+    position: relative;
+
+    width: min(420px, 90vw);
+
+    max-height: 78vh;
+
+    perspective: 1000px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+.sobre-tapa {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            145deg,
+            #704b64,
+            #4b3048
+        );
+
+    clip-path:
+        polygon(
+            0 0,
+            50% 55%,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+
+    opacity: .95;
+
+    pointer-events: none;
+}
+
+
+.hoja-carta {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    max-height: 70vh;
+
+    padding:
+        30px
+        26px;
+
+    box-sizing: border-box;
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff8e8,
+            #ead8b8
+        );
+
+    color: #4b3428;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.55);
+
+    overflow-y: auto;
+
+    transform:
+        translateY(25px);
+
+    animation:
+        sacarCarta
+        1.4s
+        ease
+        .5s
+        forwards;
+}
+
+
+.hoja-carta h2 {
+
+    margin-bottom: 18px;
+
+    text-align: center;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            19px,
+            4vw,
+            25px
+        );
+
+    font-weight: normal;
+
+    line-height: 1.35;
+}
+
+
+.hoja-carta p {
+
+    white-space: pre-line;
+
+    text-align: center;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            13px,
+            2.5vw,
+            16px
+        );
+
+    line-height: 1.7;
+}
+
+
+.firma-carta {
+
+    display: block;
+
+    margin-top: 20px;
+
+    text-align: right;
+
+    font-style: italic;
+
+    color: #795548;
+}
+
+
+#btnCerrarCarta {
+
+    margin-top: 25px;
+
+    padding:
+        11px
+        24px;
+
+    border:
+        1px solid
+        rgba(220,200,170,.4);
+
+    border-radius: 25px;
+
+    background:
+        rgba(
+            100,
+            75,
+            120,
+            .65
+        );
+
+    color: white;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+
+#btnCerrarCarta:hover {
+
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 20px rgba(220,180,255,.3);
+}
+
+
+@keyframes sacarCarta {
+
+    from {
+        transform:
+            translateY(80px);
+    }
+
+    to {
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes aparecerCarta {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   🌅 AMANECER
+========================================================= */
+
+#amanecer-final {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 300;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #101a42 0%,
+            #4e4875 35%,
+            #c37c7d 65%,
+            #f3b66e 100%
+        );
+
+    animation:
+    aparecerAmanecer
+    6s
+    ease
+    forwards;
+}
+
+
+.cielo-amanecer {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 85%,
+            rgba(255,220,120,.9),
+            rgba(255,150,90,.35) 25%,
+            transparent 55%
+        );
+}
+
+
+.sol-amanecer {
+
+    position: absolute;
+
+    width:
+        clamp(
+            70px,
+            15vw,
+            130px
+        );
+
+    height:
+        clamp(
+            70px,
+            15vw,
+            130px
+        );
+
+    left: 50%;
+
+    bottom: 18%;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        #ffe9a8;
+
+    box-shadow:
+        0 0 30px #ffd77a,
+        0 0 80px rgba(255,190,90,.8),
+        0 0 150px rgba(255,160,70,.5);
+
+    animation:
+        subirSol
+        7s
+        ease
+        forwards;
+}
+
+
+.montanas-amanecer {
+
+    position: absolute;
+
+    left: -5%;
+
+    bottom: -2px;
+
+    width: 110%;
+
+    height: 28%;
+
+    background:
+        #16172d;
+
+    clip-path:
+        polygon(
+            0 100%,
+            0 65%,
+            15% 35%,
+            28% 60%,
+            43% 20%,
+            58% 58%,
+            72% 30%,
+            86% 62%,
+            100% 25%,
+            100% 100%
+        );
+}
+
+
+.mensaje-amanecer {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 20%;
+
+    width: min(650px, 88%);
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    color: #fffaf0;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,.35);
+
+    animation:
+        aparecerMensajeAmanecer
+        2s
+        ease
+        1.5s
+        both;
+}
+
+
+.mensaje-amanecer > span {
+
+    font-size: 22px;
+
+    opacity: .8;
+}
+
+
+.mensaje-amanecer h2 {
+
+    margin:
+        15px
+        0
+        10px;
+
+    font-size:
+        clamp(
+            23px,
+            5vw,
+            40px
+        );
+
+    font-weight: normal;
+
+    line-height: 1.3;
+}
+
+
+.mensaje-amanecer p {
+
+    font-size:
+        clamp(
+            16px,
+            3vw,
+            23px
+        );
+
+    margin-bottom: 20px;
+}
+
+
+.mensaje-amanecer strong {
+
+    display: block;
+
+    font-size:
+        clamp(
+            14px,
+            2.5vw,
+            19px
+        );
+
+    font-weight: normal;
+
+    line-height: 1.7;
+}
+
+
+@keyframes subirSol {
+
+    from {
+        bottom: 5%;
+        opacity: .5;
+    }
+
+    to {
+        bottom: 23%;
+        opacity: 1;
+    }
+}
+
+
+@keyframes aparecerAmanecer {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes aparecerMensajeAmanecer {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateX(-50%)
+            translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   📱 AJUSTES PARA TELÉFONO
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .estrellas-tulipan {
+
+        width: 290px;
+
+        height: 430px;
+    }
+
+    .texto-tulipan {
+
+        bottom: 8%;
+    }
+
+    .texto-tulipan h2 {
+
+        font-size: 20px;
+    }
+
+    .texto-tulipan p {
+
+        font-size: 13px;
+
+        line-height: 1.6;
+    }
+
+
+    #mensaje-te-quiero {
+
+        padding: 20px;
+    }
+
+
+    #mensaje-te-quiero h2 {
+
+        font-size: 45px;
+    }
+
+
+    #mensaje-te-quiero p {
+
+        font-size: 14px;
+    }
+
+
+    .sobre {
+
+        width: 88vw;
+    }
+
+
+    .hoja-carta {
+
+    width: 100%;
+
+    max-height: 68vh;
+
+    min-height: 0;
+
+    padding:
+        24px
+        18px;
+
+    overflow-y: auto;
+}
+
+
+    .hoja-carta h2 {
+
+        font-size: 19px;
+    }
+
+
+    .hoja-carta p {
+
+        font-size: 13px;
+
+        line-height: 1.6;
+    }
+
+
+    .mensaje-amanecer {
+
+        top: 17%;
+    }
+
+
+    .mensaje-amanecer h2 {
+
+        font-size: 25px;
+    }
+
+
+    .mensaje-amanecer p {
+
+        font-size: 17px;
+    }
+
+
+    .mensaje-amanecer strong {
+
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================================
+   📱 TELÉFONOS MUY PEQUEÑOS
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .estrellas-tulipan {
+
+        width: 250px;
+
+        height: 380px;
+    }
+
+
+    .texto-tulipan {
+
+        bottom: 6%;
+    }
+
+
+    .texto-tulipan h2 {
+
+        font-size: 18px;
+    }
+
+
+    .texto-tulipan p {
+
+        font-size: 12px;
+    }
+
+
+    .hoja-carta {
+
+        max-height: 65vh;
+
+        padding:
+            20px
+            15px;
+    }
+
+
+    .hoja-carta h2 {
+
+        font-size: 17px;
+    }
+
+
+    .hoja-carta p {
+
+        font-size: 12px;
+
+        line-height: 1.5;
+    }
+}
+
+/* =========================================================
+   🌷 RAMO DE TULIPANES
+========================================================= */
+
+.escena-ramo {
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ✨ ESTRELLAS
+========================================= */
+
+.estrella-ramo {
+
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 8px white,
+        0 0 18px #cbbcff;
+
+    animation:
+        brilloRamo
+        2.5s
+        ease-in-out
+        infinite;
+}
+
+
+/* =========================================
+   🌷 RAMO
+========================================= */
+
+.ramo-tulipanes {
+
+    position: absolute;
+
+    width: min(390px, 85vw);
+
+    height: min(540px, 70vh);
+
+    left: 50%;
+
+    top: 43%;
+
+    transform:
+        translate(-50%, -50%);
+
+    animation:
+        aparecerRamo
+        2.5s
+        ease
+        forwards;
+}
+
+
+/* =========================================
+   🌿 TALLOS
+========================================= */
+
+.tallo-tulipan {
+
+    position: absolute;
+
+    width: 5px;
+
+    height: 230px;
+
+    transform-origin: top center;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #4d8b58,
+            #245637
+        );
+
+    border-radius: 10px;
+
+    z-index: 2;
+
+    animation:
+        aparecerTallo
+        1.5s
+        ease
+        both;
+}
+
+
+/* =========================================
+   🍃 HOJAS
+========================================= */
+
+.hoja-tulipan {
+
+    position: absolute;
+
+    width: 24px;
+
+    height: 90px;
+
+    border-radius:
+        100% 0 100% 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #75a96c,
+            #245637
+        );
+
+    transform-origin: bottom center;
+
+    z-index: 3;
+
+    animation:
+        aparecerHoja
+        1.5s
+        ease
+        both;
+}
+
+
+/* =========================================
+   🌷 FLORES
+========================================= */
+
+.flor-tulipan {
+
+    position: absolute;
+
+    width: 42px;
+
+    height: 55px;
+
+    transform-origin: bottom center;
+
+    border-radius:
+        45% 45% 40% 40%;
+
+    z-index: 8;
+
+    animation:
+        aparecerFlor
+        1.2s
+        ease
+        both;
+}
+
+
+/* PÉTALOS */
+
+.flor-tulipan::before,
+.flor-tulipan::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: -7px;
+
+    width: 27px;
+
+    height: 45px;
+
+    border-radius:
+        50% 50% 30% 30%;
+
+}
+
+
+.flor-tulipan::before {
+
+    left: 1px;
+
+    transform:
+        rotate(-15deg);
+}
+
+
+.flor-tulipan::after {
+
+    right: 1px;
+
+    transform:
+        rotate(15deg);
+}
+
+
+/* =========================================
+   🌹 ROJO
+========================================= */
+
+.flor-tulipan.rojo {
+
+    background:
+        linear-gradient(
+            to bottom,
+            #e8394f,
+            #9e1730
+        );
+
+    box-shadow:
+        0 0 12px rgba(255,70,100,.45);
+}
+
+
+.flor-tulipan.rojo::before,
+.flor-tulipan.rojo::after {
+
+    background:
+        linear-gradient(
+            to bottom,
+            #f04b60,
+            #a71932
+        );
+}
+
+
+/* =========================================
+   🌸 ROSA
+========================================= */
+
+.flor-tulipan.rosa {
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ff9fc5,
+            #d94e88
+        );
+
+    box-shadow:
+        0 0 15px rgba(255,120,190,.45);
+}
+
+
+.flor-tulipan.rosa::before,
+.flor-tulipan.rosa::after {
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffb5d4,
+            #df5c91
+        );
+}
+
+
+/* =========================================
+   🤍 BLANCO
+========================================= */
+
+.flor-tulipan.blanco {
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #e7e1ed
+        );
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,.5);
+}
+
+
+.flor-tulipan.blanco::before,
+.flor-tulipan.blanco::after {
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #e6dfeb
+        );
+}
+
+
+/* =========================================
+   🎁 ENVOLTURA
+========================================= */
+
+.envoltura-ramo {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 3%;
+
+    width: 245px;
+
+    height: 220px;
+
+    transform:
+        translateX(-50%);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245,232,205,.95),
+            rgba(210,184,145,.9)
+        );
+
+    clip-path:
+        polygon(
+            10% 0,
+            90% 0,
+            100% 100%,
+            0 100%
+        );
+
+    z-index: 12;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.4);
+}
+
+
+/* =========================================
+   🎀 MOÑO
+========================================= */
+
+.mono-ramo {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 11%;
+
+    width: 80px;
+
+    height: 45px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 20;
+}
+
+
+.lazo {
+
+    position: absolute;
+
+    top: 5px;
+
+    width: 38px;
+
+    height: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff5d91,
+            #d81f5f
+        );
+
+}
+
+
+.lazo.izquierdo {
+
+    left: 0;
+
+    border-radius:
+        70% 20% 70% 20%;
+
+    transform:
+        rotate(-25deg);
+}
+
+
+.lazo.derecho {
+
+    right: 0;
+
+    border-radius:
+        20% 70% 20% 70%;
+
+    transform:
+        rotate(25deg);
+}
+
+
+.centro-mono {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 11px;
+
+    width: 22px;
+
+    height: 22px;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 50%;
+
+    background: #d91e5e;
+
+    box-shadow:
+        0 0 12px rgba(255,80,140,.5);
+}
+
+
+/* =========================================
+   ✨ TEXTO
+========================================= */
+
+.texto-ramo {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 5%;
+
+    width: min(520px, 88%);
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    color: white;
+
+    z-index: 30;
+
+    animation:
+        aparecerTextoRamo
+        2s
+        ease
+        2s
+        both;
+}
+
+
+.texto-ramo span {
+
+    color: #d9cfff;
+
+    font-size: 20px;
+
+    text-shadow:
+        0 0 12px #b9a7ff;
+}
+
+
+.texto-ramo h2 {
+
+    margin:
+        8px
+        0;
+
+    font-size:
+        clamp(
+            20px,
+            4vw,
+            29px
+        );
+
+    font-weight: normal;
+
+    text-shadow:
+        0 0 18px rgba(220,200,255,.5);
+}
+
+
+.texto-ramo p {
+
+    margin: 0 auto;
+
+    width: min(480px, 90%);
+
+    color:
+        rgba(
+            235,
+            230,
+            250,
+            .75
+        );
+
+    font-size:
+        clamp(
+            13px,
+            2.3vw,
+            17px
+        );
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   ✨ ANIMACIONES
+========================================= */
+
+@keyframes aparecerRamo {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -45%)
+            scale(.8);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+
+    }
+}
+
+
+@keyframes aparecerFlor {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-50%)
+            translateY(35px)
+            scale(.5);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            translateY(0)
+            scale(1);
+
+    }
+}
+
+
+@keyframes aparecerTallo {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scaleY(.2);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scaleY(1);
+
+    }
+}
+
+
+@keyframes aparecerHoja {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.3);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+}
+
+
+@keyframes brilloRamo {
+
+    0%,
+    100% {
+
+        opacity: .25;
+
+        transform:
+            scale(.7);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.4);
+
+    }
+}
+
+
+@keyframes aparecerTextoRamo {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-50%)
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            translateY(0);
+
+    }
+}
+@media (max-width: 600px) {
+
+    .ramo-tulipanes {
+
+        width: 310px;
+
+        height: 470px;
+
+        top: 40%;
+    }
+
+    .flor-tulipan {
+
+        width: 35px;
+
+        height: 47px;
+    }
+
+    .tallo-tulipan {
+
+        height: 200px;
+    }
+
+    .envoltura-ramo {
+
+        width: 205px;
+
+        height: 185px;
+    }
+
+    .texto-ramo {
+
+        bottom: 4%;
+    }
+
+    .texto-ramo h2 {
+
+        font-size: 20px;
+    }
+
+    .texto-ramo p {
+
+        font-size: 13px;
+
+        line-height: 1.5;
+    }
+
+}
+
+
+/* =========================================================
+   🌅 BOTÓN REGRESAR A EXPLORAR
+========================================================= */
+
+.btn-regresar-explorar {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 30px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 50;
+
+    padding:
+        12px
+        26px;
+
+    border:
+        1px solid
+        rgba(255, 240, 220, .45);
+
+    border-radius: 30px;
+
+    background:
+        rgba(35, 30, 60, .45);
+
+    backdrop-filter:
+        blur(8px);
+
+    color:
+        rgba(255, 250, 240, .95);
+
+    font-family: inherit;
+
+    font-size:
+        14px;
+
+    letter-spacing:
+        .4px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 25px rgba(0, 0, 0, .2);
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+
+    opacity: 0;
+
+    animation:
+        aparecerBotonExplorar
+        1.5s
+        ease
+        3s
+        forwards;
+}
+
+
+.btn-regresar-explorar:hover {
+
+    transform:
+        translateX(-50%)
+        translateY(-3px);
+
+    background:
+        rgba(65, 50, 85, .65);
+
+    border-color:
+        rgba(255, 240, 220, .7);
+
+    box-shadow:
+        0 0 25px
+        rgba(255, 210, 160, .25);
+}
+
+
+.btn-regresar-explorar:active {
+
+    transform:
+        translateX(-50%)
+        scale(.96);
+}
+
+
+/* =========================================
+   ✨ APARICIÓN DEL BOTÓN
+========================================= */
+
+@keyframes aparecerBotonExplorar {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-50%)
+            translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            translateY(0);
+
+    }
+}
+
+
+/* =========================================
+   📱 TELÉFONO
+========================================= */
+
+@media (max-width: 600px) {
+
+    .btn-regresar-explorar {
+
+        bottom: 20px;
+
+        padding:
+            10px
+            21px;
+
+        font-size:
+            13px;
+    }
+
+}
